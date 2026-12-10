@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><meta name="description" content="Midas işlemleri için komisyon sonrası net kâr zarar hesaplayıcısı"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Midas Kâr-Zarar</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#151f30;--muted:#a9b6c9;--line:#2a3950;--accent:#66d3a5;--red:#ff7b86}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#111e32,#090f1b 65%);font:16px system-ui,-apple-system,Segoe UI,sans-serif;color:#f4f7fb;min-height:100vh;padding:20px 14px 32px}.app{max-width:520px;margin:auto}.top{display:flex;align-items:center;gap:12px;margin:8px 2px 20px}.logo{width:46px;height:46px;border-radius:14px;background:#183b36;display:grid;place-items:center;color:var(--accent);font-size:25px;font-weight:800}.sub{color:var(--muted);font-size:13px;margin-top:2px}h1{font-size:22px;margin:0}.card{background:rgba(21,31,48,.96);border:1px solid var(--line);border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 12px 32px #0003}.label{display:block;color:var(--muted);font-size:13px;margin:0 0 7px}input{width:100%;background:#0d1727;border:1px solid #34445d;border-radius:12px;padding:13px;color:white;font-size:17px;outline:none}input:focus{border-color:var(--accent)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.presets{display:flex;gap:8px;margin:9px 0 13px}.presets button,.reset{border:1px solid #3b4b62;background:#202d40;color:white;border-radius:11px;padding:10px 14px;font-weight:650}.presets button.active{background:#1b5144;border-color:var(--accent);color:#d8fff0}.result{background:#0d1727;border-radius:16px;padding:16px;margin-top:14px}.muted{color:var(--muted);font-size:13px}.profit{font-size:35px;font-weight:800;letter-spacing:-1px;margin:4px 0}.green{color:var(--accent)}.red{color:var(--red)}.rows{display:grid;gap:11px;margin-top:15px}.row{display:flex;justify-content:space-between;gap:12px;font-size:14px}.row span:first-child{color:var(--muted)}.row strong{text-align:right}.note{font-size:12px;line-height:1.5;color:var(--muted);margin:12px 2px}.reset{width:100%;padding:13px;margin-top:12px}.warn{color:#ffd28a;font-size:12px;margin-top:10px;line-height:1.4}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#1d3d35;color:#baf5dc;font-size:12px;font-weight:700}.footer{text-align:center;color:#718198;font-size:11px;margin:18px}
+</style></head>
+<body><main class="app">
+<header class="top"><div class="logo">$</div><div><h1>Midas Kâr-Zarar</h1><div class="sub">Komisyon düşülmüş anlık işlem hesabı</div></div></header>
+<section class="card">
+<div class="label">Alış bütçesi (USD)</div><div class="presets"><button data-amount="100" class="active">100 $</button><button data-amount="150">150 $</button><button data-amount="50">50 $</button></div>
+<input id="amount" type="number" inputmode="decimal" min="0" step="0.01" value="100" aria-label="Alış bütçesi">
+<div class="grid" style="margin-top:14px"><div><label class="label" for="buy">Alış fiyatı ($)</label><input id="buy" type="number" inputmode="decimal" min="0" step="0.0001" value="1.20"></div><div><label class="label" for="sell">Satış fiyatı ($)</label><input id="sell" type="number" inputmode="decimal" min="0" step="0.0001" value="1.80"></div></div>
+<div class="grid" style="margin-top:14px"><div><label class="label" for="buyFee">Alış komisyonu ($)</label><input id="buyFee" type="number" inputmode="decimal" min="0" step="0.01" value="1.50"></div><div><label class="label" for="sellFee">Satış komisyonu ($)</label><input id="sellFee" type="number" inputmode="decimal" min="0" step="0.01" value="1.50"></div></div>
+<div style="margin-top:14px"><label class="label" for="balance">Mevcut bakiye ($) — isteğe bağlı</label><input id="balance" type="number" inputmode="decimal" min="0" step="0.01" value="103"></div>
+</section>
+<section class="card"><div class="muted">KOMİSYONLAR SONRASI NET SONUÇ</div><div class="result"><div id="net" class="profit green">+47.40 $</div><span id="status" class="pill">KÂR</span><div class="rows">
+<div class="row"><span>Alınabilecek tam hisse adedi</span><strong id="shares">83 adet</strong></div>
+<div class="row"><span>Gerçek alış tutarı</span><strong id="purchase">99.60 $</strong></div>
+<div class="row"><span>Satış geliri</span><strong id="proceeds">149.40 $</strong></div>
+<div class="row"><span>Toplam komisyon</span><strong id="fees">3.00 $</strong></div>
+<div class="row"><span>Başa baş satış fiyatı</span><strong id="breakeven">1.2362 $</strong></div>
+<div class="row"><span>İşlem sonrası tahmini bakiye</span><strong id="finalBalance">150.40 $</strong></div>
+</div><div id="warning" class="warn"></div></div>
+<button class="reset" id="reset">Değerleri sıfırla</button></section>
+<p class="note">Hesaplama tam hisse adedine göre yapılır. Hisse adedi = alış bütçesi ÷ alış fiyatı (aşağı yuvarlanır). Gerçekleşen fiyat, komisyon veya aracı kurum uygulaması farklıysa sonuç değişebilir. Bu araç Midas hesabına bağlanmaz ve canlı fiyat çekmez; fiyatları Midas'tan girmen gerekir.</p><div class="footer">Midas Kâr-Zarar • Çevrimdışı hesaplama</div>
+</main>
+<script>
+const ids=['amount','buy','sell','buyFee','sellFee','balance'];const el=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));const fmt=n=>Number.isFinite(n)?n.toFixed(2)+' $':'—';
+function calc(){const v=Object.fromEntries(ids.map(k=>[k,Number(el[k].value)]));const {amount,buy,sell,buyFee,sellFee,balance}=v;const valid=ids.every(k=>el[k].value.trim()!==''&&Number.isFinite(v[k])&&v[k]>=0)&&amount>0&&buy>0;const warning=document.getElementById('warning');if(!valid){document.getElementById('net').textContent='—';document.getElementById('status').textContent='Geçerli değer girin';['shares','purchase','proceeds','fees','breakeven','finalBalance'].forEach(id=>document.getElementById(id).textContent='—');warning.textContent='Alış bütçesi ve alış fiyatı sıfırdan büyük olmalı.';return}
+const shares=Math.floor((amount+1e-9)/buy);const purchase=shares*buy;const proceeds=shares*sell;const fees=buyFee+sellFee;const net=proceeds-purchase-fees;const be=shares?(purchase+fees)/shares:0;const final=balance-purchase-buyFee+proceeds-sellFee;
+const netEl=document.getElementById('net');netEl.textContent=(net>0?'+':'')+net.toFixed(2)+' $';netEl.className='profit '+(net>0?'green':net<0?'red':'');document.getElementById('status').textContent=net>0?'KÂR':net<0?'ZARAR':'BAŞA BAŞ';document.getElementById('shares').textContent=shares.toLocaleString('tr-TR')+' adet';document.getElementById('purchase').textContent=fmt(purchase);document.getElementById('proceeds').textContent=fmt(proceeds);document.getElementById('fees').textContent=fmt(fees);document.getElementById('breakeven').textContent=shares?be.toFixed(4)+' $':'—';document.getElementById('finalBalance').textContent=fmt(final);warning.textContent=shares===0?'Bu bütçeyle belirtilen fiyattan tam hisse alınamıyor.':(purchase+buyFee>balance?'Uyarı: Alış tutarı ve alış komisyonu mevcut bakiyeni aşıyor.':'');}
+ids.forEach(k=>el[k].addEventListener('input',calc));document.querySelectorAll('[data-amount]').forEach(btn=>btn.addEventListener('click',()=>{el.amount.value=btn.dataset.amount;document.querySelectorAll('[data-amount]').forEach(b=>b.classList.toggle('active',b===btn));calc()}));document.getElementById('reset').addEventListener('click',()=>{Object.assign(Object.fromEntries(ids.map(k=>[k,el[k]])),{});const defaults={amount:100,buy:1.2,sell:1.8,buyFee:1.5,sellFee:1.5,balance:103};ids.forEach(k=>el[k].value=defaults[k]);document.querySelectorAll('[data-amount]').forEach(b=>b.classList.toggle('active',b.dataset.amount==='100'));calc()});calc();
+</script><script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
